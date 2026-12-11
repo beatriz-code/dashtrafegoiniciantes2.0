@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Interativo — Criação da BM & Conta de Anúncios</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        g30: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            400: '#fb923c',
+                            500: '#ff6b00',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        },
+                        meta: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#1877F2',
+                            600: '#0866FF',
+                            700: '#0051d4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen flex flex-col selection:bg-g30-500 selection:text-white">
+
+    <!-- Notificação Toast (Substitui alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-zinc-900 border border-g30-500/40 text-white px-5 py-3.5 rounded-2xl shadow-2xl shadow-black/60 flex items-center gap-3 text-sm font-medium">
+            <svg class="w-5 h-5 text-g30-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-message">Ação realizada com sucesso!</span>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Superior -->
+    <header class="bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/90 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <!-- Logo G30 -->
+                <div class="bg-zinc-900 border border-zinc-800 px-3.5 py-2 rounded-2xl shadow-md flex items-center justify-center shrink-0">
+                    <img 
+                        src="https://github.com/anamedeiros-tech/logo/blob/gide%C3%A3o/logog30.png?raw=true" 
+                        alt="Logo G30" 
+                        class="h-9 sm:h-10 w-auto max-w-[140px] object-contain"
+                        onerror="this.onerror=null; this.src='https://placehold.co/120x40/18181b/ff6b00?text=G30';"
+                    >
+                </div>
+                <div class="border-l border-zinc-800 pl-4">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-g30-500/15 text-g30-400 border border-g30-500/30 mb-1">
+                        G30 • Onboarding de Tráfego Pago
+                    </span>
+                    <h1 class="text-lg sm:text-xl font-bold text-white leading-tight">
+                        Guia Visual: Criando sua BM e Conta de Anúncios
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Resumo de Progresso no Header -->
+            <div class="flex items-center gap-4 bg-zinc-900 px-4 py-2.5 rounded-2xl border border-zinc-800">
+                <div class="flex-1 sm:w-36">
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                        <span class="text-zinc-400">Seu progresso</span>
+                        <span id="progress-percent" class="text-g30-400">0%</span>
+                    </div>
+                    <div class="w-full bg-zinc-800 rounded-full h-2 overflow-hidden">
+                        <div id="progress-bar" class="bg-gradient-to-r from-g30-600 via-g30-500 to-amber-400 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="resetProgress()" title="Reiniciar progresso" class="p-2 text-zinc-400 hover:text-g30-400 hover:bg-zinc-800 rounded-xl transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+        <!-- Cards de Métricas / Pré-requisitos -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <div class="bg-zinc-900 p-5 rounded-2xl border border-zinc-800/90 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-g30-500/15 border border-g30-500/25 text-g30-500 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Dispositivo Ideal</p>
+                    <p class="text-sm font-bold text-white mt-0.5">Faça pelo Computador</p>
+                </div>
+            </div>
+
+            <div class="bg-zinc-900 p-5 rounded-2xl border border-zinc-800/90 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-g30-500/15 border border-g30-500/25 text-g30-500 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Tempo Estimado</p>
+                    <p class="text-sm font-bold text-white mt-0.5">Cerca de 10 minutos</p>
+                </div>
+            </div>
+
+            <div class="bg-zinc-900 p-5 rounded-2xl border border-zinc-800/90 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-g30-500/15 border border-g30-500/25 text-g30-500 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Etapas Concluídas</p>
+                    <p class="text-sm font-bold text-white mt-0.5"><span id="completed-count" class="text-g30-400">0</span> de 5 passos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Banner de Conclusão (Oculto até completar 5/5) -->
+        <section id="completion-banner" class="hidden mb-8 bg-gradient-to-r from-g30-600 via-g30-500 to-amber-500 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-g30-500/20">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-zinc-950/20 backdrop-blur-sm flex items-center justify-center shrink-0 text-3xl">
+                        🚀
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold">Parabéns! Tudo configurado com sucesso!</h2>
+                        <p class="text-orange-50 text-sm sm:text-base mt-1">
+                            Sua BM (Portfólio Empresarial) e sua Conta de Anúncios estão prontas. Clique no botão ao lado para avisar a equipe G30.
+                        </p>
+                    </div>
+                </div>
+                <button onclick="copyCompletionMessage()" class="w-full md:w-auto shrink-0 bg-zinc-950 text-white hover:bg-zinc-900 font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-5 h-5 text-g30-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                    </svg>
+                    Copiar aviso para WhatsApp
+                </button>
+            </div>
+        </section>
+
+        <!-- Layout Principal do Dashboard: Menu Lateral de Etapas + Painel Visual -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Coluna Esquerda: Navegação dos 5 Passos -->
+            <aside class="lg:col-span-4 space-y-3">
+                <div class="px-1 mb-2 flex items-center justify-between">
+                    <h2 class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Mapa do Passo a Passo</h2>
+                    <span class="text-xs text-zinc-500">Clique para navegar</span>
+                </div>
+                <div id="steps-nav" class="space-y-2.5">
+                    <!-- Renderizado dinamicamente via JS -->
+                </div>
+
+                <!-- Card de Aviso Rápido -->
+                <div class="mt-6 bg-g30-500/10 border border-g30-500/25 rounded-2xl p-4">
+                    <div class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-g30-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        <div class="text-xs text-zinc-300 leading-relaxed">
+                            <strong class="font-bold text-g30-400 block mb-0.5">Atenção antes de começar:</strong>
+                            Você precisa ter um perfil pessoal ativo no Facebook e acesso imediato ao e-mail da sua empresa para confirmar o cadastro.
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Coluna Direita: Detalhes da Etapa Ativa + Simulação Visual da Tela -->
+            <section class="lg:col-span-8 bg-zinc-900 rounded-3xl border border-zinc-800 shadow-xl shadow-black/40 overflow-hidden">
+                <!-- Cabeçalho do Card Ativo -->
+                <div class="p-6 sm:p-8 border-b border-zinc-800">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <span id="active-step-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-g30-500/15 text-g30-400 border border-g30-500/30">
+                            Passo 1 de 5
+                        </span>
+                        <span id="active-step-time" class="text-xs font-medium text-zinc-400 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-g30-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            ~2 minutos
+                        </span>
+                    </div>
+                    <h2 id="active-step-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                        <!-- Título via JS -->
+                    </h2>
+                    <p id="active-step-desc" class="text-zinc-400 mt-2 text-sm sm:text-base leading-relaxed">
+                        <!-- Descrição via JS -->
+                    </p>
+                </div>
+
+                <!-- Área da Simulação Visual ("Onde clicar") -->
+                <div class="bg-zinc-950/90 p-5 sm:p-8 border-b border-zinc-800">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-g30-500 animate-pulse"></span>
+                            Prévia visual: O que você vai ver na tela da Meta
+                        </span>
+                    </div>
+                    <!-- Container do Mockup Interativo -->
+                    <div id="active-step-visual" class="w-full text-slate-800">
+                        <!-- Mockup HTML/SVG injetado via JS -->
+                    </div>
+                </div>
+
+                <!-- Checklist de Ações e Dica de Verificação -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div>
+                        <h3 class="text-sm font-bold text-g30-400 uppercase tracking-wider mb-3">O que fazer neste passo:</h3>
+                        <ul id="active-step-checklist" class="space-y-3">
+                            <!-- Itens via JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Caixa de Dica / Verificação -->
+                    <div id="active-step-tip" class="rounded-2xl p-4 text-sm flex items-start gap-3">
+                        <!-- Dica via JS -->
+                    </div>
+
+                    <!-- Botões de Ação e Navegação -->
+                    <div class="pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <button id="btn-prev" onclick="prevStep()" class="w-full sm:w-auto px-5 py-3 rounded-2xl border border-zinc-700 text-zinc-300 font-semibold text-sm hover:bg-zinc-800 hover:text-white transition-colors cursor-pointer">
+                            ← Passo anterior
+                        </button>
+
+                        <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+                            <button id="btn-toggle-done" onclick="toggleCurrentStepDone()" class="w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <!-- Texto dinâmico -->
+                            </button>
+                            <button id="btn-next" onclick="nextStep()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-white text-zinc-950 font-bold text-sm hover:bg-zinc-200 transition-colors cursor-pointer">
+                                Próximo passo →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Seção de Dúvidas Comuns (FAQ Interativo) -->
+        <section class="mt-12 bg-zinc-900 rounded-3xl border border-zinc-800 p-6 sm:p-8 shadow-sm">
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-white">Teve algum imprevisto? Veja como resolver</h2>
+                <p class="text-sm text-zinc-400 mt-1">Clique em uma das situações abaixo caso a tela da Meta apareça diferente para você.</p>
+            </div>
+            <div class="space-y-3" id="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="border border-zinc-800 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left flex items-center justify-between bg-zinc-950/60 hover:bg-zinc-800/60 transition-colors cursor-pointer">
+                        <span class="font-semibold text-sm sm:text-base text-zinc-100">Fui redirecionada direto para o Meta Business Suite e não vejo o botão "Criar conta"</span>
+                        <svg id="faq-icon-0" class="w-5 h-5 text-g30-400 transition-transform duration-200 shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="faq-content-0" class="hidden px-5 py-4 text-sm text-zinc-300 bg-zinc-900 border-t border-zinc-800 leading-relaxed">
+                        Isso é muito comum! Quando você já tem uma Página do Facebook, a Meta te joga direto no painel. Basta clicar no <strong class="text-white">menu com o nome da sua conta no canto superior esquerdo</strong> (onde aparece sua foto/logo) e clicar no botão <strong class="text-g30-400">"Criar um portfólio empresarial"</strong> que aparece no rodapé dessa lista.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border border-zinc-800 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left flex items-center justify-between bg-zinc-950/60 hover:bg-zinc-800/60 transition-colors cursor-pointer">
+                        <span class="font-semibold text-sm sm:text-base text-zinc-100">Não recebi o e-mail de confirmação da Meta</span>
+                        <svg id="faq-icon-1" class="w-5 h-5 text-g30-400 transition-transform duration-200 shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="faq-content-1" class="hidden px-5 py-4 text-sm text-zinc-300 bg-zinc-900 border-t border-zinc-800 leading-relaxed">
+                        Verifique as pastas <strong class="text-white">Spam, Lixo Eletrônico, Social ou Promoções</strong>. Se ainda não encontrar, acesse as Configurações do Negócio, clique em <strong class="text-white">Informações da empresa</strong> (no final do menu esquerdo), role até "Minhas informações" e clique em <strong class="text-g30-400">Reenviar e-mail de verificação</strong>.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-zinc-800 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left flex items-center justify-between bg-zinc-950/60 hover:bg-zinc-800/60 transition-colors cursor-pointer">
+                        <span class="font-semibold text-sm sm:text-base text-zinc-100">Apareceu a mensagem "Você atingiu o limite de contas empresariais"</span>
+                        <svg id="faq-icon-2" class="w-5 h-5 text-g30-400 transition-transform duration-200 shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="faq-content-2" class="hidden px-5 py-4 text-sm text-zinc-300 bg-zinc-900 border-t border-zinc-800 leading-relaxed">
+                        Cada perfil pessoal do Facebook tem um limite padrão (geralmente 2 portfólios empresariais). Isso significa que você já possui uma BM criada anteriormente! Nesse caso, basta avisar a equipe <strong class="text-g30-400">G30</strong> que nós podemos usar a BM que já existe, sem precisar criar uma nova.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="mt-12 py-6 border-t border-zinc-800/90 bg-zinc-950">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-3 text-xs text-zinc-500">
+            <div class="bg-zinc-900 border border-zinc-800 px-2.5 py-1 rounded-lg inline-flex items-center">
+                <img 
+                    src="https://github.com/anamedeiros-tech/logo/blob/gide%C3%A3o/logog30.png?raw=true" 
+                    alt="Logo G30" 
+                    class="h-5 w-auto object-contain"
+                    onerror="this.onerror=null; this.src='https://placehold.co/60x20/18181b/ff6b00?text=G30';"
+                >
+            </div>
+            <span>Guia Interativo de Onboarding • Meta Business Manager (Portfólio Empresarial)</span>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        /**
+         * Dados estruturados dos 5 passos, incluindo mockups visuais em HTML/Tailwind
+         * para que a cliente visualize exatamente onde clicar na interface da Meta.
+         */
+        const stepsData = [
+            {
+                id: 0,
+                shortTitle: "Acessar Meta Empresas",
+                title: "Acesse o site da Meta para Empresas",
+                time: "~1 minuto",
+                description: "O primeiro passo é entrar na página oficial de criação do Portfólio Empresarial (BM) usando o navegador do seu computador.",
+                checklist: [
+                    "Abra uma nova aba no computador e acesse <strong>business.facebook.com/overview</strong>.",
+                    "Clique no botão azul <strong>Criar uma conta</strong> (no centro ou no canto superior direito).",
+                    "Se solicitado, faça login com o seu <strong>perfil pessoal do Facebook</strong>."
+                ],
+                tipType: "info",
+                tipTitle: "Como saber se deu certo?",
+                tipText: "Uma janela pop-up chamada \"Criar um portfólio empresarial\" (ou \"Crie sua conta empresarial\") vai abrir na sua tela.",
+                actionLink: {
+                    label: "Abrir business.facebook.com/overview ↗",
+                    url: "https://business.facebook.com/overview"
+                },
+                visualHtml: `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+                        <!-- Barra de Navegador Falsa -->
+                        <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center gap-2">
+                            <div class="flex gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            </div>
+                            <div class="flex-1 bg-white rounded-lg px-3 py-1 text-xs text-slate-500 border border-slate-200 flex items-center gap-1.5 truncate">
+                                <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                <span>business.facebook.com/overview</span>
+                            </div>
+                        </div>
+                        <!-- Corpo da Simulação -->
+                        <div class="p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 bg-gradient-to-br from-white to-blue-50/40">
+                            <div class="space-y-3 text-center sm:text-left">
+                                <div class="inline-flex items-center gap-1.5 text-meta-600 font-bold text-sm">
+                                    <span class="w-5 h-5 rounded-md bg-meta-600 text-white flex items-center justify-center text-xs">∞</span>
+                                    Meta Business Suite
+                                </div>
+                                <h4 class="text-lg font-extrabold text-slate-900">Gerencie sua empresa em um só lugar</h4>
+                                <p class="text-xs text-slate-500 max-w-xs">Conecte suas páginas, contas do Instagram e gerencie seus anúncios profissionalmente.</p>
+                            </div>
+                            <div class="relative shrink-0">
+                                <!-- Indicador Pulsante de Clique -->
+                                <span class="absolute -top-2 -right-2 flex h-5 w-5">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-meta-500 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-5 w-5 bg-meta-600 text-white text-[10px] items-center justify-center font-bold">1</span>
+                                </span>
+                                <a href="https://business.facebook.com/overview" target="_blank" rel="noopener noreferrer" class="inline-block bg-meta-600 hover:bg-meta-700 text-white text-sm font-bold px-6 py-3 rounded-xl shadow-lg shadow-meta-600/30 transition-transform hover:scale-105">
+                                    Criar uma conta
+                                </a>
+                                <p class="text-[11px] text-meta-600 font-semibold text-center mt-2">👆 Clique neste botão</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 1,
+                shortTitle: "Dados da Empresa",
+                title: "Preencha os dados da sua empresa",
+                time: "~2 minutos",
+                description: "Agora você vai dar um nome ao seu Portfólio Empresarial (BM) e informar o e-mail comercial que receberá o link de confirmação.",
+                checklist: [
+                    "Digite o <strong>nome da sua empresa</strong> ou do seu projeto (como você quer que apareça no painel).",
+                    "Informe o <strong>seu nome completo</strong>.",
+                    "Digite um <strong>e-mail comercial</strong> ao qual você tenha acesso agora mesmo e clique em <strong>Enviar / Criar</strong>."
+                ],
+                tipType: "info",
+                tipTitle: "Dica rápida",
+                tipText: "Você pode usar um e-mail Gmail ou corporativo. O importante é conseguir abrir a caixa de entrada dele agora no Passo 3.",
+                visualHtml: `
+                    <div class="bg-slate-800/10 p-4 sm:p-6 rounded-2xl flex justify-center">
+                        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md p-5 space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                <span class="font-bold text-slate-900 text-sm">Criar um portfólio empresarial</span>
+                                <span class="text-slate-400 text-xs">✕</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nome do portfólio empresarial</label>
+                                    <div class="w-full px-3 py-2 rounded-lg border border-meta-500 bg-meta-50/30 text-xs text-slate-800 font-medium">
+                                        Nome da Sua Empresa Ltda
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nome</label>
+                                        <div class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-700">Seu Nome</div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Sobrenome</label>
+                                        <div class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-700">Sobrenome</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">E-mail comercial</label>
+                                    <div class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs text-slate-700">contato@suaempresa.com.br</div>
+                                </div>
+                            </div>
+                            <div class="flex justify-end gap-2 pt-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-500 text-xs font-semibold">Cancelar</span>
+                                <span class="px-4 py-1.5 rounded-lg bg-meta-600 text-white text-xs font-bold shadow-md shadow-meta-600/20 ring-2 ring-meta-500/40">Criar / Enviar</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                shortTitle: "Confirmar E-mail",
+                title: "Confirme o seu e-mail comercial",
+                time: "~1 minuto",
+                description: "Esta etapa é obrigatória para liberar todas as funções do seu Business Manager e evitar bloqueios de segurança.",
+                checklist: [
+                    "Abra a caixa de entrada do e-mail que você informou no passo anterior.",
+                    "Procure uma mensagem enviada pela <strong>Meta / Facebook</strong> pedindo para confirmar seu endereço de e-mail.",
+                    "Clique no botão azul <strong>Confirmar agora</strong> dentro do e-mail."
+                ],
+                tipType: "info",
+                tipTitle: "Para onde você será levada?",
+                tipText: "Ao clicar em \"Confirmar agora\", uma nova aba vai abrir direto nas <strong>Configurações do negócio</strong> da sua nova BM.",
+                visualHtml: `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden max-w-lg mx-auto">
+                        <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-full bg-meta-600 text-white flex items-center justify-center font-bold text-xs">M</div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">Meta for Business</p>
+                                    <p class="text-[11px] text-slate-500">Assunto: Confirme seu endereço de e-mail comercial</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Novo</span>
+                        </div>
+                        <div class="p-6 text-center space-y-4">
+                            <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-meta-600 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <p class="text-xs text-slate-600 max-w-sm mx-auto">
+                                Olá! Para concluir a configuração do seu portfólio empresarial e liberar o Gerenciador de Anúncios, confirme seu e-mail abaixo:
+                            </p>
+                            <div class="inline-block relative">
+                                <span class="inline-block bg-meta-600 text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-md shadow-meta-600/30 ring-4 ring-meta-500/20">
+                                    Confirmar agora
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                shortTitle: "Criar Conta de Anúncios",
+                title: "Crie a Conta de Anúncios dentro da BM",
+                time: "~3 minutos",
+                description: "Com a BM criada, agora vamos criar a Conta de Anúncios — é dentro dela que as campanhas serão rodadas e os pagamentos gerenciados.",
+                checklist: [
+                    "No menu lateral esquerdo das <strong>Configurações do negócio</strong>, clique em <strong>Contas</strong>.",
+                    "Clique em <strong>Contas de anúncios</strong>.",
+                    "Clique no botão azul <strong>Adicionar</strong> e escolha a opção <strong>Criar uma nova conta de anúncios</strong>.",
+                    "Defina o nome da conta, selecione o fuso horário <strong>(GMT-03:00) America/Sao_Paulo</strong> e a moeda <strong>BRL - Real brasileiro</strong>."
+                ],
+                tipType: "warning",
+                tipTitle: "MUITO IMPORTANTE: Fuso Horário e Moeda",
+                tipText: "Confira duas vezes se selecionou <strong>America/Sao_Paulo</strong> e <strong>BRL (Real brasileiro)</strong>. A Meta <u>não permite alterar</u> essas opções depois que a conta é criada!",
+                visualHtml: `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+                        <!-- Sidebar Falsa da Meta -->
+                        <div class="sm:col-span-5 bg-slate-50 p-4 border-b sm:border-b-0 sm:border-r border-slate-200 space-y-2">
+                            <p class="text-[11px] font-bold text-slate-400 uppercase px-2">Configurações do negócio</p>
+                            <div class="space-y-1 text-xs">
+                                <div class="px-2.5 py-1.5 text-slate-500 rounded-lg">👥 Usuários</div>
+                                <div class="px-2.5 py-1.5 text-slate-900 font-bold rounded-lg bg-slate-200/60">📂 Contas</div>
+                                <div class="pl-5 space-y-1">
+                                    <div class="px-2.5 py-1 text-slate-500">Páginas</div>
+                                    <div class="px-2.5 py-1.5 bg-meta-50 text-meta-600 font-bold rounded-lg border border-meta-200 flex items-center justify-between">
+                                        <span>Contas de anúncios</span>
+                                        <span class="w-2 h-2 rounded-full bg-meta-600"></span>
+                                    </div>
+                                    <div class="px-2.5 py-1 text-slate-500">Contas do Instagram</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Área Principal Falsa -->
+                        <div class="sm:col-span-7 p-5 flex flex-col justify-between gap-4">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-slate-900">Contas de anúncios</span>
+                                <div class="relative">
+                                    <span class="bg-meta-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg shadow-sm">+ Adicionar ▾</span>
+                                    <!-- Dropdown simulado -->
+                                    <div class="mt-2 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 w-48 text-[11px] space-y-1">
+                                        <div class="px-2 py-1 text-slate-400">Adicionar uma conta existente</div>
+                                        <div class="px-2 py-1 text-slate-400">Solicitar acesso</div>
+                                        <div class="px-2 py-1.5 bg-meta-50 text-meta-700 font-bold rounded-lg border border-meta-200">
+                                            ✨ Criar uma nova conta de anúncios
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 flex items-center justify-between">
+                                <span>🌎 <strong>Fuso:</strong> America/Sao_Paulo</span>
+                                <span>💵 <strong>Moeda:</strong> BRL (R$)</span>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                shortTitle: "Permissões e Pagamento",
+                title: "Atribua permissões e forma de pagamento",
+                time: "~3 minutos",
+                description: "Quase lá! Agora basta dar controle total para você mesma administrar a conta e cadastrar como os anúncios serão pagos.",
+                checklist: [
+                    "Na pergunta \"Para quem esta conta será usada?\", selecione <strong>Minha empresa</strong> e clique em <strong>Criar</strong>.",
+                    "Na janela seguinte, marque o <strong>seu nome</strong> na coluna da esquerda.",
+                    "Na coluna da direita, ative a chavinha <strong>Controle total (Gerenciar conta de anúncios)</strong> e clique em <strong>Atribuir</strong>.",
+                    "Clique em <strong>Adicionar informações de pagamento</strong> para cadastrar cartão de crédito, Pix ou boleto (se preferir, podemos fazer o pagamento juntas depois)."
+                ],
+                tipType: "success",
+                tipTitle: "Pronto para anunciar!",
+                tipText: "Após clicar em Atribuir, sua conta aparecerá listada e o botão <strong>Abrir no Gerenciador de Anúncios</strong> ficará disponível no canto superior direito.",
+                visualHtml: `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-5 max-w-lg mx-auto space-y-4">
+                        <div class="text-xs font-bold text-slate-900 border-b border-slate-100 pb-2.5">
+                            Adicionar pessoas e definir permissões
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- Selecionar Pessoa -->
+                            <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/50">
+                                <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">1. Selecione você</p>
+                                <div class="flex items-center gap-2.5 bg-white p-2 rounded-lg border border-meta-500 shadow-sm">
+                                    <div class="w-4 h-4 rounded bg-meta-600 text-white flex items-center justify-center text-[10px]">✓</div>
+                                    <div class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-[10px] flex items-center justify-center">VC</div>
+                                    <span class="text-xs font-bold text-slate-800">Seu Nome</span>
+                                </div>
+                            </div>
+                            <!-- Toggle Controle Total -->
+                            <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/50">
+                                <p class="text-[10px] font-bold text-slate-400 uppercase mb-2">2. Ative o acesso</p>
+                                <div class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-emerald-300">
+                                    <div>
+                                        <p class="text-xs font-bold text-slate-900">Controle total</p>
+                                        <p class="text-[10px] text-slate-500">Gerenciar conta</p>
+                                    </div>
+                                    <!-- Switch Ativado -->
+                                    <div class="w-9 h-5 bg-meta-600 rounded-full p-0.5 flex justify-end items-center shrink-0">
+                                        <div class="w-4 h-4 bg-white rounded-full shadow"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                            <span class="text-[11px] text-slate-500">💳 Próxima tela: Pagamento (Cartão ou Pix)</span>
+                            <span class="bg-meta-600 text-white text-xs font-bold px-4 py-1.5 rounded-lg shadow-sm">Atribuir</span>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // Estado da aplicação (salvo no localStorage)
+        let currentStepIndex = 0;
+        let completedSteps = [];
+
+        // Inicialização ao carregar a página
+        window.onload = function () {
+            loadState();
+            renderAll();
+        };
+
+        /**
+         * Carrega o progresso salvo no localStorage com tratamento de erro
+         */
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('bm_onboarding_completed');
+                if (saved) {
+                    completedSteps = JSON.parse(saved);
+                }
+            } catch (e) {
+                completedSteps = [];
+            }
+        }
+
+        /**
+         * Salva o progresso no localStorage
+         */
+        function saveState() {
+            try {
+                localStorage.setItem('bm_onboarding_completed', JSON.stringify(completedSteps));
+            } catch (e) {
+                // Ignora caso localStorage esteja bloqueado no iframe
+            }
+        }
+
+        /**
+         * Atualiza toda a interface (navegação, barra de progresso e card ativo)
+         */
+        function renderAll() {
+            renderProgress();
+            renderStepsNav();
+            renderActiveStep();
+        }
+
+        /**
+         * Renderiza a barra de progresso e banner de conclusão
+         */
+        function renderProgress() {
+            const total = stepsData.length;
+            const done = completedSteps.length;
+            const percent = Math.round((done / total) * 100);
+
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+            document.getElementById('completed-count').textContent = done;
+
+            const banner = document.getElementById('completion-banner');
+            if (done === total) {
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Renderiza a lista lateral de navegação das etapas
+         */
+        function renderStepsNav() {
+            const container = document.getElementById('steps-nav');
+            container.innerHTML = '';
+
+            stepsData.forEach((step, index) => {
+                const isActive = index === currentStepIndex;
+                const isDone = completedSteps.includes(step.id);
+
+                const btn = document.createElement('button');
+                btn.onclick = () => selectStep(index);
+                btn.className = `w-full text-left p-3.5 rounded-2xl border transition-all flex items-center gap-3.5 cursor-pointer ${
+                    isActive
+                        ? 'bg-zinc-900 border-g30-500 shadow-lg shadow-g30-500/10 ring-1 ring-g30-500/40'
+                        : 'bg-zinc-900/50 border-zinc-800/90 hover:bg-zinc-900 hover:border-zinc-700'
+                }`;
+
+                const badgeClass = isDone
+                    ? 'bg-emerald-500 text-zinc-950'
+                    : isActive
+                        ? 'bg-g30-500 text-white'
+                        : 'bg-zinc-800 text-zinc-400';
+
+                const badgeContent = isDone
+                    ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`
+                    : `${index + 1}`;
+
+                btn.innerHTML = `
+                    <div class="w-8 h-8 rounded-xl ${badgeClass} flex items-center justify-center font-bold text-xs shrink-0 transition-colors">
+                        ${badgeContent}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-semibold ${isDone ? 'text-emerald-400' : isActive ? 'text-g30-400' : 'text-zinc-500'}">
+                            ${isDone ? 'Concluído' : `Passo ${index + 1}`}
+                        </p>
+                        <p class="text-sm font-bold ${isActive ? 'text-white' : 'text-zinc-200'} truncate">${step.shortTitle}</p>
+                    </div>
+                    <svg class="w-4 h-4 ${isActive ? 'text-g30-500' : 'text-zinc-600'} shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                `;
+
+                container.appendChild(btn);
+            });
+        }
+
+        /**
+         * Renderiza o conteúdo detalhado do passo selecionado
+         */
+        function renderActiveStep() {
+            const step = stepsData[currentStepIndex];
+            const isDone = completedSteps.includes(step.id);
+
+            document.getElementById('active-step-badge').textContent = `Passo ${currentStepIndex + 1} de ${stepsData.length}`;
+            document.getElementById('active-step-time').innerHTML = `
+                <svg class="w-4 h-4 text-g30-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                ${step.time}
+            `;
+            document.getElementById('active-step-title').textContent = step.title;
+            document.getElementById('active-step-desc').textContent = step.description;
+
+            // Mockup visual
+            document.getElementById('active-step-visual').innerHTML = step.visualHtml;
+
+            // Checklist
+            const checklistEl = document.getElementById('active-step-checklist');
+            checklistEl.innerHTML = step.checklist.map((item, idx) => `
+                <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-zinc-950/70 border border-zinc-800/90">
+                    <span class="w-6 h-6 rounded-full bg-g30-500/15 border border-g30-500/30 text-g30-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        ${idx + 1}
+                    </span>
+                    <span class="text-sm text-zinc-200 leading-relaxed">${item}</span>
+                </li>
+            `).join('');
+
+            // Link externo opcional (ex: Passo 1)
+            if (step.actionLink) {
+                checklistEl.innerHTML += `
+                    <li class="pt-1">
+                        <a href="${step.actionLink.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-g30-400 hover:text-white bg-g30-500/15 hover:bg-g30-500 border border-g30-500/30 px-4 py-2.5 rounded-xl transition-all">
+                            ${step.actionLink.label}
+                        </a>
+                    </li>
+                `;
+            }
+
+            // Caixa de Dica / Alerta
+            const tipBox = document.getElementById('active-step-tip');
+            if (step.tipType === 'warning') {
+                tipBox.className = 'rounded-2xl p-4 text-sm flex items-start gap-3 bg-amber-500/10 border border-amber-500/30 text-amber-100';
+                tipBox.innerHTML = `
+                    <span class="text-lg shrink-0">⚠️</span>
+                    <div><strong class="block font-bold text-amber-400 mb-0.5">${step.tipTitle}</strong>${step.tipText}</div>
+                `;
+            } else if (step.tipType === 'success') {
+                tipBox.className = 'rounded-2xl p-4 text-sm flex items-start gap-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-100';
+                tipBox.innerHTML = `
+                    <span class="text-lg shrink-0">✅</span>
+                    <div><strong class="block font-bold text-emerald-400 mb-0.5">${step.tipTitle}</strong>${step.tipText}</div>
+                `;
+            } else {
+                tipBox.className = 'rounded-2xl p-4 text-sm flex items-start gap-3 bg-g30-500/10 border border-g30-500/25 text-zinc-200';
+                tipBox.innerHTML = `
+                    <span class="text-lg shrink-0">💡</span>
+                    <div><strong class="block font-bold text-g30-400 mb-0.5">${step.tipTitle}</strong>${step.tipText}</div>
+                `;
+            }
+
+            // Botões de navegação
+            const btnPrev = document.getElementById('btn-prev');
+            btnPrev.disabled = currentStepIndex === 0;
+            btnPrev.classList.toggle('opacity-40', currentStepIndex === 0);
+            btnPrev.classList.toggle('pointer-events-none', currentStepIndex === 0);
+
+            const btnNext = document.getElementById('btn-next');
+            if (currentStepIndex === stepsData.length - 1) {
+                btnNext.classList.add('hidden');
+            } else {
+                btnNext.classList.remove('hidden');
+            }
+
+            // Botão "Marcar como concluído"
+            const btnToggle = document.getElementById('btn-toggle-done');
+            if (isDone) {
+                btnToggle.className = 'w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 border border-emerald-500/30';
+                btnToggle.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                    Passo Concluído
+                `;
+            } else {
+                btnToggle.className = 'w-full sm:w-auto px-6 py-3 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer bg-g30-500 text-white hover:bg-g30-600 shadow-lg shadow-g30-500/25';
+                btnToggle.innerHTML = `
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    Marcar como concluído
+                `;
+            }
+        }
+
+        function selectStep(index) {
+            currentStepIndex = index;
+            renderAll();
+        }
+
+        function prevStep() {
+            if (currentStepIndex > 0) {
+                currentStepIndex--;
+                renderAll();
+            }
+        }
+
+        function nextStep() {
+            if (currentStepIndex < stepsData.length - 1) {
+                currentStepIndex++;
+                renderAll();
+            }
+        }
+
+        function toggleCurrentStepDone() {
+            const stepId = stepsData[currentStepIndex].id;
+            const idx = completedSteps.indexOf(stepId);
+
+            if (idx > -1) {
+                completedSteps.splice(idx, 1);
+                showToast('Passo desmarcado.');
+            } else {
+                completedSteps.push(stepId);
+                showToast(`Passo ${currentStepIndex + 1} concluído!`);
+                // Avança automaticamente para o próximo passo se não for o último
+                if (currentStepIndex < stepsData.length - 1) {
+                    setTimeout(() => {
+                        currentStepIndex++;
+                        renderAll();
+                    }, 350);
+                }
+            }
+
+            saveState();
+            renderAll();
+        }
+
+        function resetProgress() {
+            completedSteps = [];
+            currentStepIndex = 0;
+            saveState();
+            renderAll();
+            showToast('Progresso reiniciado.');
+        }
+
+        /**
+         * Alterna exibição dos itens de FAQ
+         */
+        function toggleFaq(index) {
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        /**
+         * Copia mensagem pronta para a cliente enviar no WhatsApp
+         * Usa document.execCommand('copy') para compatibilidade com iframes
+         */
+        function copyCompletionMessage() {
+            const message = "Oi! Acabei de seguir o guia e finalizei a criação da minha BM (Portfólio Empresarial) e da Conta de Anúncios! 🚀 Podemos seguir para o próximo passo.";
+            const tempInput = document.createElement('textarea');
+            tempInput.value = message;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Mensagem copiada! Agora é só colar no WhatsApp.');
+            } catch (err) {
+                showToast('Não foi possível copiar automaticamente.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        /**
+         * Exibe notificação toast suave
+         */
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
